@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanner de Impacto</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>CRDE</h1>
+        <p>Scanner de Impacto • Informações Nutricionais</p>
+    </header>
+
+    <main class="app-container">
+        
+        <section class="scanner-section">
+            <div id="reader" style="width: 100%; max-width: 500px;"></div>
+            
+            <div class="manual-input">
+                <p>Ou digite o código de barras para testar:</p>
+                <div class="input-group">
+                    <input type="text" id="barcode-input" placeholder="Ex: 7891991002561" value="7891991002561">
+                    <button id="btn-manual">Buscar</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="status-message" class="status-message"></div>
+
+        <section id="product-card" class="product-card hidden">
+            <div class="product-header">
+                <h2 id="prod-nome">Nome do Produto</h2>
+                <span id="prod-marca" class="badge">Marca</span>
+            </div>
+
+            <div class="product-body">
+                <div class="product-img-container">
+                    <img id="prod-img" src="" alt="Imagem do produto">
+                </div>
+                
+                <div class="product-info">
+                    <p><strong>Quantidade:</strong> <span id="prod-qtd">-</span></p>
+                    <p><strong>Embalagem:</strong> <span id="prod-embalagem">-</span></p>
+                    <p><strong>Categoria:</strong> <span id="prod-categoria">-</span></p>
+                    <p><strong>Grau de Processamento (Nova-Group):</strong> <span id="prod-nova" class="nova-badge">-</span></p>
+                </div>
+            </div>
+
+            <div class="product-allergens">
+                <h3>Alérgenos / Ingredientes:</h3>
+                <p id="prod-alergenos">Nenhum alérgeno listado ou não especificado.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        <p>Interface Académica desenvolvida para Projeto Universitário</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
